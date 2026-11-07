@@ -182,7 +182,7 @@ session.sproc.register(
 You can then call the stored procedure from SQL:
 
 ```sql
-CALL refresh_mart('RAW.SALES.ORDERS', 'ANALYTICS.MARTS.REVENUE_BY_REGION');
+CALL refresh_mart('SNOWPARK_RAW.SALES.ORDERS', 'SNOWPARK_ANALYTICS.MARTS.REVENUE_BY_REGION');
 ```
 
 ## 💡 Tutorial
