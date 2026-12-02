@@ -1,0 +1,70 @@
+<mxfile host="drawio-design">
+  <diagram id="page-1" name="Architecture at a glance">
+    <mxGraphModel grid="1" gridSize="10" background="#f9fafb">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="setup" value="00_setup_environment.sql - (Snowflake SQL, SYSADMIN)" style="whiteSpace=wrap;html=1;fontSize=12;rounded=1;fontFamily=Inter;fillColor=#365c7d;strokeColor=#365c7d;fontColor=#ffffff;absoluteArcSize=1;arcSize=24;" vertex="1" parent="1">
+          <mxGeometry x="260" y="40" width="204" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="tables" value="Sample tables - (Snowflake tables)" style="whiteSpace=wrap;html=1;fontSize=12;shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=10;fontFamily=Inter;fillColor=#659eb9;strokeColor=#365c7d;fontColor=#0f1729;" vertex="1" parent="1">
+          <mxGeometry x="315.25" y="440" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="client" value="Python client - (snowflake-snowpark-python)" style="whiteSpace=wrap;html=1;fontSize=12;rounded=1;fontFamily=Inter;fillColor=#365c7d;strokeColor=#365c7d;fontColor=#ffffff;absoluteArcSize=1;arcSize=24;" vertex="1" parent="1">
+          <mxGeometry x="524" y="40" width="226.5" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sf" value="Snowflake virtual warehouse - (SQL engine)" style="whiteSpace=wrap;html=1;fontSize=12;rounded=1;focus=1;fontFamily=Inter;fillColor=#f4717e;strokeColor=#f4717e;fontColor=#0f1729;absoluteArcSize=1;arcSize=24;" vertex="1" parent="1">
+          <mxGeometry x="205.25" y="240" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="stage" value="MY_STAGE - (internal stage)" style="whiteSpace=wrap;html=1;fontSize=12;shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=10;fontFamily=Inter;fillColor=#659eb9;strokeColor=#365c7d;fontColor=#0f1729;" vertex="1" parent="1">
+          <mxGeometry x="425.25" y="240" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sql" value="05 and 07 SQL scripts - (Snowflake SQL)" style="whiteSpace=wrap;html=1;fontSize=12;rounded=1;fontFamily=Inter;fillColor=#365c7d;strokeColor=#365c7d;fontColor=#ffffff;absoluteArcSize=1;arcSize=24;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-1" value="creates" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.6667;entryY=0.0;entryDx=0;entryDy=0;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=#f9fafb;" edge="1" parent="1" source="setup" target="tables">
+          <mxGeometry relative="1" as="geometry" x="-0.604">
+            <Array as="points">
+              <mxPoint x="362" y="112" />
+              <mxPoint x="780.5" y="112" />
+              <mxPoint x="780.5" y="428" />
+              <mxPoint x="421.922" y="428" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-2" value="opens session to" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=0.3333;exitY=1.0;exitDx=0;exitDy=0;entryX=0.6667;entryY=0.0;entryDx=0;entryDy=0;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=#f9fafb;" edge="1" parent="1" source="client" target="sf">
+          <mxGeometry relative="1" as="geometry" x="0.808">
+            <Array as="points">
+              <mxPoint x="599.492" y="158" />
+              <mxPoint x="311.922" y="158" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-3" value="registers UDF and&lt;br&gt;procedure on" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=0.6667;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=#f9fafb;" edge="1" parent="1" source="client" target="stage">
+          <mxGeometry relative="1" as="geometry" x="0.774">
+            <Array as="points">
+              <mxPoint x="675.008" y="170" />
+              <mxPoint x="505.25" y="170" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-4" value="reads and writes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.3333;entryY=0.0;entryDx=0;entryDy=0;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=#f9fafb;" edge="1" parent="1" source="sf" target="tables">
+          <mxGeometry relative="1" as="geometry" x="-0.794">
+            <Array as="points">
+              <mxPoint x="285.25" y="346" />
+              <mxPoint x="368.578" y="346" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-5" value="call UDF and procedure&lt;br&gt;in" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.3333;entryY=0.0;entryDx=0;entryDy=0;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=#f9fafb;" edge="1" parent="1" source="sql" target="sf">
+          <mxGeometry relative="1" as="geometry" x="-0.706">
+            <Array as="points">
+              <mxPoint x="120" y="182" />
+              <mxPoint x="258.578" y="182" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,6 +1,6 @@
 # Snowflake Snowpark Python - Architecture and design rationale
 
-*Last updated: 2026-11-07 · commit 2edefc322*
+*Last updated: 2026-12-02 · commit c2f7a6232*
 
 ## 1. Purpose and scope
 
@@ -19,14 +19,9 @@ full verification.
 
 ## 3. Architecture at a glance
 
-```mermaid
-graph LR
-    setup["00_setup_environment.sql - (Snowflake SQL, SYSADMIN)"] -->|creates| tables["Sample tables - (Snowflake tables)"]
-    client["Python client - (snowflake-snowpark-python)"] -->|opens session to| sf["Snowflake virtual warehouse - (SQL engine)"]
-    client -->|registers UDF and procedure on| stage["MY_STAGE - (internal stage)"]
-    sf -->|reads and writes| tables
-    sql["05 and 07 SQL scripts - (Snowflake SQL)"] -->|call UDF and procedure in| sf
-```
+![Architecture at a glance diagram](diagrams/architecture-at-a-glance.png)
+
+Diagram source: [architecture-at-a-glance.drawio](diagrams/architecture-at-a-glance.drawio)
 
 Snowpark translates DataFrame calls into SQL that runs inside Snowflake. The UDF and procedure are uploaded to an
 internal stage, registered as permanent objects, and then invoked from plain SQL with no Python client involved.
